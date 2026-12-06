@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Agent for Windows</title>
+<meta name="description" content="Research Agent keeps your notes, papers and PDFs in one place and answers questions from them, with citations. Free for Windows 10 and 11.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  /* The app's Sky theme (packages/ui/src/styles/era.css). Spacing on a 4 px grid. */
+  :root {
+    --bg: #fdfeff; --panel: #f1f5fb; --ink: #1b1f24; --muted: #4a5868; --line: #a7b9d1;
+    --accent: #1a5fb4; --accent-press: #144c91; --on-accent: #ffffff;
+    --desktop: linear-gradient(180deg, #d9e8f8 0%, #ecf4fc 40%, #fbfdff 100%);
+    --title-top: #e3eefa; --title-bottom: #bcd3ee; --title-ink: #132339; --title-line: #7f9cc2;
+    --ease: cubic-bezier(.4, 0, .2, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--desktop) fixed; color: var(--ink); font: 16px/1.6 "Segoe UI", Tahoma, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 48px 24px 64px; }
+  a { color: var(--accent); }
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; font-weight: 600; font-size: 18px; }
+  .brand img { width: 32px; height: 32px; }
+
+  h1 { font-size: 36px; line-height: 1.2; margin: 0 0 16px; max-width: 640px; font-weight: 600; }
+  .lead { font-size: 18px; color: var(--muted); margin: 0 0 32px; max-width: 600px; }
+
+  /* A window like the app's: Sky title bar, glass edge, soft shadow. The page's one bright moment. */
+  .window { background: var(--bg); border: 1px solid var(--title-line); border-radius: 8px; box-shadow: 0 8px 28px rgba(19, 35, 57, .14); overflow: hidden; }
+  .titlebar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: linear-gradient(180deg, var(--title-top), var(--title-bottom)); color: var(--title-ink); border-bottom: 1px solid var(--title-line); font-size: 14px; }
+  .titlebar img { width: 16px; height: 16px; }
+  .window-body { padding: 24px; display: grid; grid-template-columns: auto 1fr; gap: 16px 24px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 24px; border-radius: 4px; border: 1px solid var(--accent-press); background: linear-gradient(180deg, #2b74cc, var(--accent)); color: var(--on-accent); font-weight: 600; font-size: 17px; text-decoration: none; transition: transform 120ms var(--ease), background 160ms var(--ease), box-shadow 160ms var(--ease); box-shadow: 0 1px 2px rgba(19, 35, 57, .25); }
+  .btn:hover { background: linear-gradient(180deg, #3480d6, #1d68c4); box-shadow: 0 4px 12px rgba(26, 95, 180, .3); }
+  .btn:active { transform: translateY(1px) scale(.99); background: var(--accent-press); box-shadow: none; }
+  .meta { color: var(--muted); font-size: 15px; }
+  .meta b { color: var(--ink); font-weight: 600; }
+
+  h2 { font-size: 22px; margin: 48px 0 12px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; }
+  .card h3 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  ol, ul { padding-left: 24px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  .note { margin-top: 16px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 4px; padding: 12px 16px; font-size: 15px; }
+  code { background: var(--panel); border: 1px solid var(--line); padding: 0 4px; border-radius: 4px; font-size: 14px; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  @media (max-width: 600px) { .window-body { grid-template-columns: 1fr; } h1 { font-size: 28px; } }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="favicon.svg" alt="">Research Agent</div>
+
+  <h1>Your notes, papers and PDFs in one place, and answers that cite them</h1>
+  <p class="lead">Read and highlight papers, map ideas, and write literature reviews. Ask the chat agent a question and it sends the work to its helpers, then answers from your own sources with every claim cited.</p>
+
+  <section class="window" aria-label="Download">
+    <div class="titlebar"><img src="favicon.svg" alt="">Research Agent Setup</div>
+    <div class="window-body">
+      <a class="btn" href="https://github.com/BrishavDebnath/research-agent-download/releases/latest/download/Research-Agent-Setup.exe">Download for Windows</a>
+      <span class="meta"><b>Version 0.7.0</b>, 43 MB. Windows 10 or 11, 64-bit. Free and open source.</span>
+    </div>
+  </section>
+
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><h3>Reads your papers</h3><p>PDF reader with highlights, comments and tags. The AI helpers read the paper's full text and your highlights, not just its title.</p></div>
+    <div class="card"><h3>One chat, five helpers</h3><p>You talk to the chat agent. It gives the work to Papers, Synthesize, Gaps, Ideas or Evidence, and shows which one answered.</p></div>
+    <div class="card"><h3>Cites every claim</h3><p>Answers point to the note or paper they came from, and quotes are checked word for word against the source.</p></div>
+    <div class="card"><h3>Keeps your files yours</h3><p>Notes stay plain Markdown in a folder you choose. Nothing changes unless you allow it.</p></div>
+  </div>
+
+  <h2>Installing</h2>
+  <ol>
+    <li>Run <code>Research Agent Setup</code> and click <b>Yes</b> when Windows asks to allow changes.</li>
+    <li>Keep the folder, and tick <b>Create a desktop shortcut</b> if you want one.</li>
+    <li>Click <b>Finish</b>. Research Agent opens in its own window.</li>
+  </ol>
+  <div class="note"><b>If Windows says it protected your PC:</b> the installer is not signed with a paid certificate yet. Click <b>More info</b>, then <b>Run anyway</b>.</div>
+
+  <h2>Your data</h2>
+  <ul>
+    <li>Projects stay where you keep them. Settings, AI chats and keys are kept in <code>%APPDATA%\Research Agent</code>.</li>
+    <li>Uninstalling removes the program only: projects, backups, chats, settings and keys stay.</li>
+    <li>Text is sent to an AI service only when you use an AI helper, and only to the service you chose, with your own free key.</li>
+  </ul>
+
+  <h2>Licence and credits</h2>
+  <p>Research Agent, created by Brishav Debnath, is licensed under the <a href="LICENSE">Apache License 2.0</a> (see <a href="NOTICE">NOTICE</a>).</p>
+  <p>It is built with open-source software by others, each under its own licence, including Node.js (MIT), pdf.js by Mozilla (Apache 2.0), React and React Flow (MIT), Mermaid (MIT), KaTeX (MIT), DOMPurify (Apache 2.0 or MPL 2.0), Lucide icons (ISC) and the ResearchStudio idea cards (MIT). Every library and its licence text: <a href="THIRD-PARTY-NOTICES.txt">third-party notices</a>.</p>
+
+  <footer>Copyright 2026 Brishav Debnath. <a href="LICENSE">Apache License 2.0</a>. <a href="https://github.com/BrishavDebnath/research-agent-download/releases">All versions</a>.</footer>
+</main>
+</body>
+</html>

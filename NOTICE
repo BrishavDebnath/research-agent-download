@@ -1,0 +1,15 @@
+Research Agent
+Copyright 2026 Brishav Debnath
+
+Research Agent, created by Brishav Debnath, is licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+Research Agent ships with open-source software made by others, each used under its
+own licence. The list, with each licence text, is in THIRD-PARTY-NOTICES.txt (in the
+installed app's folder and on the download page). Among them:
+
+- Node.js (MIT)
+- pdf.js, Mozilla (Apache 2.0)
+- React (MIT), React Flow (MIT), Mermaid (MIT), KaTeX (MIT), DOMPurify (Apache 2.0 or MPL 2.0)
+- Lucide icons (ISC)
+- ResearchStudio idea cards (MIT), used by the Ideas helper
