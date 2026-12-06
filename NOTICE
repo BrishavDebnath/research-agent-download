@@ -13,3 +13,4 @@ installed app's folder and on the download page). Among them:
 - React (MIT), React Flow (MIT), Mermaid (MIT), KaTeX (MIT), DOMPurify (Apache 2.0 or MPL 2.0)
 - Lucide icons (ISC)
 - ResearchStudio idea cards (MIT), used by the Ideas helper
+- Microsoft WebView2 SDK (BSD-3-Clause), used by the app's window
